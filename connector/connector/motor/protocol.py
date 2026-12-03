@@ -246,3 +246,6 @@ class MotorProtocol:
         if self._worker:
             self._worker.cancel()
             self._worker = None
+        # Reset acknowledgement system
+        self._unacknowledged_codes.clear()
+        self._next_acknowledgement_code = 0
